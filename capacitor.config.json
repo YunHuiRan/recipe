@@ -1,0 +1,11 @@
+{
+  "appId": "com.recipe.mealplanner",
+  "appName": "一日三餐搭配",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

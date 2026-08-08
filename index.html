@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="description" content="一日三餐搭配与食材购买清单" />
+    <title>一日三餐搭配</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <div class="count-badge">
+            <span id="selectedCount">0</span> 道已选
+          </div>
+          <button class="el-btn el-btn--warning" id="randomAllBtn">
+            随机三餐
+          </button>
+          <button class="el-btn el-btn--success" id="openDrawerBtn" disabled>
+            购物清单
+          </button>
+        </div>
+        <button class="el-btn el-btn--danger" id="clearBtn">清空已选</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="meal-grid" id="mealGrid">
+        <!-- 餐次卡片由 app.js 根据 recipes.json 动态渲染 -->
+      </section>
+    </main>
+
+    <!-- 二级菜单：抽屉 -->
+    <div class="drawer-mask" id="drawerMask"></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h2>食材购买清单</h2>
+        <button class="icon-btn" id="drawerCloseBtn" aria-label="关闭">
+          ✕
+        </button>
+      </div>
+      <div class="drawer-content">
+        <section class="drawer-section shopping-section">
+          <h3>需要购买的食材</h3>
+          <div class="shopping-list" id="shoppingList"></div>
+        </section>
+        <section class="drawer-section">
+          <h3>选中的菜品（<span id="mealTotal">0</span>）</h3>
+          <div class="selected-meals" id="selectedMeals"></div>
+        </section>
+      </div>
+    </aside>
+
+    <script src="app.js"></script>
+  </body>
+</html>

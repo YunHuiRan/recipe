@@ -1,0 +1,20 @@
+{
+  "name": "recipe-app",
+  "version": "1.0.0",
+  "description": "一日三餐搭配与食材购买清单",
+  "private": true,
+  "scripts": {
+    "build": "echo 'static site - no build step needed'",
+    "copy:web": "mkdir -p www && cp index.html app.js style.css recipes.json www/",
+    "sync": "npm run copy:web && cap sync android && npm run fix:java",
+    "fix:java": "grep -rl 'JavaVersion.VERSION_21' android/app/capacitor.build.gradle android/capacitor-cordova-android-plugins/build.gradle node_modules/@capacitor/android/capacitor/build.gradle node_modules/@capacitor/status-bar/android/build.gradle node_modules/@capacitor/app/android/build.gradle 2>/dev/null | xargs sed -i '' 's/JavaVersion.VERSION_21/JavaVersion.VERSION_17/g'",
+    "apk": "export JAVA_HOME=$(/usr/libexec/java_home -v 17) && export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools && npm run sync && cd android && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../recipe-app-debug.apk"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/app": "^8.1.1",
+    "@capacitor/cli": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/status-bar": "^8.0.3"
+  }
+}

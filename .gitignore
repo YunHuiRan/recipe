@@ -1,0 +1,52 @@
+# ---------- macOS ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+*_undo.sql
+*~
+
+# ---------- Node.js ----------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.pnpm-debug.log*
+
+# ---------- 构建产物 ----------
+# Capacitor 生成的 www 目录(由 npm run copy:web 从根目录复制)
+www/
+
+# 打包生成的 APK
+*.apk
+*.aab
+
+# Gradle / Android 构建
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+android/capacitor-cordova-android-plugins/
+
+# Capacitor 同步生成的资源(由 npx cap sync android 生成)
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# ---------- 日志与临时文件 ----------
+*.log
+tmp/
+temp/
+.DS_Store
