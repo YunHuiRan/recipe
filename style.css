@@ -1,25 +1,25 @@
 :root {
-  /* Element Plus 配色 */
-  --ep-primary: #409eff;
+  /* KFC 配色 */
+  --ep-primary: #e4002b;
   --ep-success: #67c23a;
-  --ep-warning: #e6a23c;
-  --ep-danger: #f56c6c;
+  --ep-warning: #ffb800;
+  --ep-danger: #c8102e;
   --ep-info: #909399;
 
-  --ep-primary-light-3: #79bbff;
-  --ep-primary-light-5: #a0cfff;
-  --ep-primary-light-7: #c6e2ff;
-  --ep-primary-light-8: #d9ecff;
-  --ep-primary-light-9: #ecf5ff;
-  --ep-primary-dark-2: #337ecc;
+  --ep-primary-light-3: #ff4d6a;
+  --ep-primary-light-5: #ff8ba0;
+  --ep-primary-light-7: #ffc7d0;
+  --ep-primary-light-8: #ffdce2;
+  --ep-primary-light-9: #fff0f3;
+  --ep-primary-dark-2: #b30022;
 
-  /* 背景 */
-  --bg-page: #f5f7fa;
+  /* 背景（KFC 金红配色） */
+  --bg-page: #ffefad;
   --bg-card: #ffffff;
-  --bg-header: #ffffff;
+  --bg-header: #e4002b;
   --bg-bar: #ffffff;
-  --bg-hover: #f5f7fa;
-  --bg-selected: var(--ep-primary-light-9);
+  --bg-hover: #ffdf8e;
+  --bg-selected: #ffe3e8;
 
   /* 文字 */
   --text-primary: #303133;
@@ -50,20 +50,21 @@
 
 /* ========== 暗色模式 ========== */
 html.dark {
-  --bg-page: #141414;
-  --bg-card: #1d1e1f;
-  --bg-header: #1d1e1f;
-  --bg-bar: #1d1e1f;
-  --bg-hover: #2a2b2d;
-  --bg-selected: rgba(64, 158, 255, 0.16);
+  /* 背景（KFC 暗红棕色调） */
+  --bg-page: #241214;
+  --bg-card: #2b191d;
+  --bg-header: #8f001b;
+  --bg-bar: #2b191d;
+  --bg-hover: #3b2126;
+  --bg-selected: rgba(228, 0, 43, 0.18);
 
-  --text-primary: #e5eaf3;
-  --text-regular: #cfd3dc;
-  --text-secondary: #a3a6ad;
-  --text-placeholder: #8d9095;
+  --text-primary: #f4e9ea;
+  --text-regular: #dbcfd1;
+  --text-secondary: #b3a6a8;
+  --text-placeholder: #988b8d;
 
-  --border-color: #414243;
-  --border-light: #363637;
+  --border-color: #4c3136;
+  --border-light: #3b2529;
   --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 
@@ -103,10 +104,50 @@ body {
   height: calc(var(--header-height) + env(safe-area-inset-top));
   padding-top: env(safe-area-inset-top);
   background: var(--bg-header);
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 2px solid var(--ep-warning);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease;
+}
+
+/* 头部红栏上的按钮与文字 */
+.app-header .count-badge {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.app-header .count-badge span {
+  color: var(--ep-warning);
+}
+
+.app-header .el-btn {
+  background: #fff;
+  color: var(--ep-primary);
+}
+
+.app-header .el-btn:hover:not(:disabled) {
+  background: var(--ep-primary-light-9);
+}
+
+.app-header .el-btn--warning {
+  background: var(--ep-warning);
+  color: #b30022;
+}
+
+.app-header .el-btn--warning:hover:not(:disabled) {
+  background: #ffc233;
+  color: #b30022;
+}
+
+.app-header .el-btn--warning:active:not(:disabled) {
+  background: #d99c00;
+  color: #b30022;
+}
+
+.app-header .el-btn--edit.active {
+  background: var(--ep-warning);
+  color: #b30022;
+  border-color: transparent;
 }
 
 .header-inner {
@@ -174,21 +215,37 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 14px 18px;
-  border-bottom: 1px solid var(--border-light);
+  background: var(--ep-warning);
+  border-bottom: 1px solid rgba(179, 0, 34, 0.15);
 }
 
 .meal-title {
   font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: 700;
+  color: #b30022;
 }
 
 .meal-count {
   font-size: 0.8rem;
-  color: var(--text-secondary);
-  background: var(--bg-hover);
+  color: var(--ep-primary);
+  background: #fff;
   padding: 2px 10px;
   border-radius: 12px;
+  font-weight: 600;
+}
+
+html.dark .meal-card-header {
+  background: rgba(255, 184, 0, 0.16);
+  border-bottom-color: rgba(255, 184, 0, 0.25);
+}
+
+html.dark .meal-title {
+  color: #ffc74d;
+}
+
+html.dark .meal-count {
+  color: #ffc74d;
+  background: rgba(255, 184, 0, 0.2);
 }
 
 .meal-body {
@@ -211,15 +268,17 @@ body {
   font-size: 0.75rem;
   padding: 2px 8px;
   border-radius: 4px;
-  background: var(--ep-primary-light-9);
-  color: var(--ep-primary);
-  border: 1px solid var(--ep-primary-light-8);
+  background: #fff2b8;
+  color: #b30022;
+  border: 1px solid #ffd54d;
   white-space: nowrap;
+  font-weight: 600;
 }
 
 html.dark .tag {
-  background: rgba(64, 158, 255, 0.14);
-  border-color: rgba(64, 158, 255, 0.3);
+  background: rgba(255, 184, 0, 0.16);
+  border-color: rgba(255, 184, 0, 0.4);
+  color: #ffc74d;
 }
 
 /* 菜名按钮（Element Card 选择样式） */
@@ -263,13 +322,13 @@ html.dark .tag {
   top: 50%;
   right: 8px;
   transform: translateY(-50%);
-  color: var(--ep-success);
+  color: var(--ep-warning);
   font-weight: 700;
   font-size: 0.9rem;
 }
 
 html.dark .meal-item.selected {
-  background: rgba(64, 158, 255, 0.18);
+  background: rgba(228, 0, 43, 0.18);
 }
 
 .count-badge {
@@ -307,11 +366,11 @@ html.dark .meal-item.selected {
 }
 
 .el-btn--warning:hover:not(:disabled) {
-  background: #ebb563;
+  background: #ffc233;
 }
 
 .el-btn--warning:active:not(:disabled) {
-  background: #cf923c;
+  background: #d99c00;
 }
 
 .el-btn--success {
@@ -333,11 +392,11 @@ html.dark .meal-item.selected {
 }
 
 .el-btn--danger:hover:not(:disabled) {
-  background: #f78989;
+  background: #d9485e;
 }
 
 .el-btn--danger:active:not(:disabled) {
-  background: #c45656;
+  background: #9e0a24;
 }
 
 /* ========== 抽屉（二级菜单） ========== */
@@ -359,7 +418,7 @@ html.dark .meal-item.selected {
   right: 0;
   bottom: 0;
   width: min(420px, 92vw);
-  background: var(--bg-page);
+  background: var(--bg-bar);
   z-index: 210;
   transform: translateX(100%);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -442,18 +501,20 @@ html.dark .meal-item.selected {
 }
 
 .meal-chip {
-  background: var(--ep-primary-light-9);
-  color: var(--ep-primary);
-  border: 1px solid var(--ep-primary-light-8);
+  background: #fff2b8;
+  color: #b30022;
+  border: 1px solid #ffd54d;
   border-radius: 16px;
   padding: 4px 12px;
   font-size: 0.8rem;
   white-space: nowrap;
+  font-weight: 600;
 }
 
 html.dark .meal-chip {
-  background: rgba(64, 158, 255, 0.14);
-  border-color: rgba(64, 158, 255, 0.3);
+  background: rgba(255, 184, 0, 0.16);
+  border-color: rgba(255, 184, 0, 0.4);
+  color: #ffc74d;
 }
 
 .shopping-list {
@@ -469,7 +530,7 @@ html.dark .meal-chip {
   padding: 10px 12px;
   background: var(--bg-card);
   border: 1px solid var(--border-light);
-  border-left: 3px solid var(--ep-success);
+  border-left: 3px solid var(--ep-warning);
   border-radius: var(--radius);
   transition:
     background-color 0.3s ease,
@@ -492,7 +553,7 @@ html.dark .meal-chip {
 }
 
 .shopping-check {
-  accent-color: var(--ep-success);
+  accent-color: var(--ep-warning);
   width: 16px;
   height: 16px;
   margin-top: 3px;
@@ -510,21 +571,6 @@ html.dark .meal-chip {
   color: var(--text-primary);
   font-weight: 500;
   word-break: break-all;
-}
-
-.shopping-meta {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  margin-top: 2px;
-}
-
-.shopping-quantity {
-  font-size: 0.8rem;
-  color: var(--ep-primary);
-  font-weight: 600;
-  white-space: nowrap;
-  align-self: center;
-  flex-shrink: 0;
 }
 
 .empty-tip {
@@ -684,10 +730,17 @@ html.dark .el-btn--edit.active {
   padding: 8px 14px;
   font-size: 0.82rem;
   line-height: 1.5;
-  color: var(--ep-warning);
-  background: rgba(230, 162, 60, 0.12);
-  border: 1px solid rgba(230, 162, 60, 0.35);
+  color: var(--ep-danger);
+  background: #fff;
+  border: 1px solid rgba(228, 0, 43, 0.35);
   border-radius: var(--radius);
+  font-weight: 600;
+}
+
+html.dark .edit-tip {
+  background: rgba(228, 0, 43, 0.16);
+  border-color: rgba(228, 0, 43, 0.4);
+  color: #ff8a9e;
 }
 
 /* 编辑模式下的菜品按钮与新增入口 */
@@ -725,7 +778,7 @@ html.dark .el-btn--edit.active {
 }
 
 html.dark .meal-add-btn {
-  border-color: rgba(64, 158, 255, 0.4);
+  border-color: rgba(228, 0, 43, 0.4);
 }
 
 /* ========== 弹窗 ========== */

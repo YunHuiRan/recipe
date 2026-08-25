@@ -298,82 +298,16 @@ function randomPick() {
 }
 
 /* ============================================================
- * 食材清单统计
+ * 购物清单（快餐点单：直接列出选中的菜品名）
  * ============================================================ */
-// 常备调味品 / 非具体食材关键词：命中则靠后显示
-const CONDIMENT_KEYWORDS = [
-  "盐",
-  "生抽",
-  "老抽",
-  "酱油",
-  "醋",
-  "食用油",
-  "橄榄油",
-  "香油",
-  "麻油",
-  "蚝油",
-  "黑胡椒",
-  "白胡椒",
-  "辣椒面",
-  "辣椒粉",
-  "代糖",
-  "白糖",
-  "冰糖",
-  "料酒",
-  "味精",
-  "鸡精",
-  "淀粉",
-  "温水",
-  "水",
-  "葱花",
-  "姜",
-  "蒜",
-  "葱",
-  "小米辣",
-  "干辣椒",
-  "香菜",
-  "虾皮",
-];
-
-function isCondiment(name) {
-  return CONDIMENT_KEYWORDS.some((kw) => name.includes(kw));
-}
-
 function buildShoppingList() {
-  const map = new Map();
-
-  for (const sel of selectedItems) {
-    for (const ing of sel.ingredients || []) {
-      const normalized = ing.trim();
-      if (!normalized) continue;
-
-      if (!map.has(normalized)) {
-        map.set(normalized, { total: 0, recipes: new Set() });
-      }
-      const entry = map.get(normalized);
-      entry.total += 1;
-      entry.recipes.add(sel.name);
-    }
-  }
-
-  const list = [];
-  for (const [name, info] of map) {
-    list.push({
-      name,
-      count: info.total,
-      recipes: [...info.recipes],
-      condiment: isCondiment(name),
-      checked: checkedIngredients.has(name),
-    });
-  }
-
-  // 排序：未勾选的具体食材 → 未勾选的调味品 → 已勾选的具体食材 → 已勾选的调味品
-  list.sort((a, b) => {
-    if (a.checked !== b.checked) return a.checked ? 1 : -1;
-    if (a.condiment !== b.condiment) return a.condiment ? 1 : -1;
-    return b.count - a.count || b.recipes.length - a.recipes.length;
-  });
-  return list;
+  return selectedItems.map((sel) => ({
+    name: sel.name,
+    count: 1,
+    recipes: [],
+    condiment: false,
+    checked: checkedIngredients.has(sel.name),
+  }));
 }
 
 /* ============================================================
@@ -439,20 +373,10 @@ function createShoppingRow(item) {
   name.className = "shopping-name";
   name.textContent = item.name;
 
-  const meta = document.createElement("div");
-  meta.className = "shopping-meta";
-  meta.textContent = `用于：${item.recipes.join("、")}`;
-
   info.appendChild(name);
-  info.appendChild(meta);
-
-  const qty = document.createElement("span");
-  qty.className = "shopping-quantity";
-  qty.textContent = `×${item.count}`;
 
   row.appendChild(check);
   row.appendChild(info);
-  row.appendChild(qty);
   return row;
 }
 
@@ -475,7 +399,7 @@ function renderShoppingList() {
     row.style.transform = "";
   }
 
-  // FLIP 第一步（First）：记录每个食材行当前的位置
+  // FLIP 第一步（First）：记录每个菜品行当前的位置
   const firstRects = new Map();
   for (const row of elShoppingList.querySelectorAll(".shopping-item")) {
     firstRects.set(row.dataset.name, row.getBoundingClientRect());
@@ -489,12 +413,6 @@ function renderShoppingList() {
     } else {
       row.classList.toggle("checked", item.checked);
       row.querySelector(".shopping-check").checked = item.checked;
-      const meta = row.querySelector(".shopping-meta");
-      const metaText = `用于：${item.recipes.join("、")}`;
-      if (meta.textContent !== metaText) meta.textContent = metaText;
-      const qty = row.querySelector(".shopping-quantity");
-      const qtyText = `×${item.count}`;
-      if (qty.textContent !== qtyText) qty.textContent = qtyText;
     }
     elShoppingList.appendChild(row); // 自动将行移动到新排序位置
   }
@@ -561,13 +479,13 @@ function closeDrawer() {
 const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
 function syncStatusBar(dark) {
-  // 原生端：同步状态栏文字颜色与背景色
+  // 原生端：同步状态栏文字颜色与背景色（KFC 红色系）
   if (window.Capacitor && window.Capacitor.isNativePlatform()) {
     const StatusBar = window.Capacitor.Plugins.StatusBar;
     if (StatusBar) {
       StatusBar.setStyle({ style: dark ? "DARK" : "LIGHT" });
       StatusBar.setBackgroundColor({
-        color: dark ? "#1d1e1f" : "#ffffff",
+        color: dark ? "#8f001b" : "#e4002b",
       });
     }
   }
