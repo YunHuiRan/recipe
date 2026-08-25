@@ -24,11 +24,17 @@
             购物清单
           </button>
         </div>
-        <button class="el-btn el-btn--danger" id="clearBtn">清空已选</button>
+        <div class="header-right">
+          <button class="el-btn el-btn--edit" id="editBtn">编辑</button>
+          <button class="el-btn el-btn--danger" id="clearBtn">清空已选</button>
+        </div>
       </div>
     </header>
 
     <main class="main">
+      <div class="edit-tip" id="editTip" hidden>
+        编辑模式：点击菜品可修改或删除，点击「＋ 添加菜品」新增菜品
+      </div>
       <section class="meal-grid" id="mealGrid">
         <!-- 餐次卡片由 app.js 根据 recipes.json 动态渲染 -->
       </section>

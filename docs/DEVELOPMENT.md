@@ -16,6 +16,8 @@
 │  ├─ 选择逻辑    toggleSelect() / randomPick()│
 │  ├─ 购物清单    buildShoppingList()          │
 │  ├─ FLIP 动画   renderShoppingList()         │
+│  ├─ 编辑模式    loadOverlay() / getMergedSections() / applyDishSave() │
+│  ├─ 弹窗        openDishDialog() / openConfirmDialog() │
 │  ├─ 抽屉控制    openDrawer() / closeDrawer() │
 │  └─ 主题控制    applyTheme()                 │
 ├─────────────────────────────────────────────┤
@@ -35,9 +37,10 @@
 | 状态变量             | 类型   | 说明                                               |
 | -------------------- | ------ | -------------------------------------------------- |
 | `recipesData`        | Object | 从 recipes.json 加载的完整数据                     |
-| `mealSections`       | Array  | 餐次分类数组                                       |
+| `mealSections`       | Array  | 餐次分类数组（内置数据 + 自定义覆盖层合并结果）    |
 | `selectedItems`      | Array  | 已选菜品 `[{ category, name, ingredients, type }]` |
 | `checkedIngredients` | Set    | 已勾选购买的食材名集合                             |
+| `overlay`            | Object | 自定义菜谱覆盖层 `{ adds, edits, deletes }`        |
 
 ### 2. 购物清单构建 (`buildShoppingList`)
 
@@ -75,6 +78,24 @@
 
 通过 `window.matchMedia("(prefers-color-scheme: dark)")` 监听系统主题变化,自动切换。
 
+### 5. 编辑模式（自定义菜谱覆盖层）
+
+纯静态站点无法在运行时写回 `recipes.json`,因此所有用户增删改以**覆盖层**形式保存在 `localStorage`（key:`recipe.recipes.overlay.v1`）:
+
+```json
+{
+  "adds":    { "早餐": [{ "name": "...", "type": "meal", "ingredients": [...] }] },
+  "edits":   { "午餐": { "西红柿炒鸡蛋": { "name": "西红柿炒鸡蛋（新）", ... } } },
+  "deletes": { "晚餐": ["大白菜炖豆腐"] }
+}
+```
+
+**合并流程** (`getMergedSections`):对每个餐次,先剔除 `deletes` 中的内置菜,再以 `edits`（键为内置原名）替换修改项,最后追加 `adds` 中的新增菜。
+
+**身份定位** (`resolveItemIdentity`):按 `{ kind: "base" | "edited" | "added" }` 区分内置菜、已修改内置菜与自新增菜——内置菜以原始名称记录删除/修改,自新增菜直接操作 `adds` 数组;跨餐次移动时,原餐次记入删除、新餐次记入新增。
+
+**入口**:头部「编辑」按钮切换编辑模式;点击菜品进入修改/删除表单,卡片底部「＋ 添加菜品」新增。表单仅编辑**名称 / 餐次 / 类型 / 食材**;修改已有菜品时,原有的做法与小贴士保持不变,新增菜品不包含这两项。
+
 ## 构建流程
 
 ### 本地运行
@@ -107,7 +128,7 @@ graph LR
 
 ### 添加新菜品
 
-编辑 `recipes.json`,在对应餐次的 `items` 数组中添加:
+**方式一（内置数据，随应用发布）**:编辑 `recipes.json`,在对应餐次的 `items` 数组中添加:
 
 ```json
 {
@@ -118,6 +139,8 @@ graph LR
   "tips": "小贴士"
 }
 ```
+
+**方式二（应用内编辑，仅本机生效）**:点击「编辑」进入编辑模式,通过「＋ 添加菜品」表单新增。该方式写入 localStorage 覆盖层,不会修改 `recipes.json`,也不会随 APK 分发到其他设备。
 
 `type` 可选值:`meal`(正餐)、`main`(主菜)、`staple`(主食)、`soup`(汤品)、`snack`(加餐)
 
