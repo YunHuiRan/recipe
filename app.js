@@ -620,16 +620,18 @@ function deleteDish(category, name) {
  * 保存菜品（新增或修改）
  * @param {{kind:string, category:string, currentName:string, originalName:string, item:Object}|null} identity
  *        null 表示新增；否则标识被编辑菜品的身份
- * @param {{name:string, category:string, type:string, ingredients:Array}} data
+ * @param {{name:string, category:string, type:string}} data
  */
 function applyDishSave(identity, data) {
   const item = {
     name: data.name,
     type: data.type,
-    ingredients: data.ingredients,
   };
-  // 编辑表单不提供做法/小贴士：修改已有菜品时保留原值，新增菜品不写入
+  // 编辑表单仅提供名称/餐次/类型：修改已有菜品时保留原有食材/做法/小贴士，新增菜品不写入
   if (identity && identity.item) {
+    if (identity.item.ingredients && identity.item.ingredients.length) {
+      item.ingredients = identity.item.ingredients.slice();
+    }
     if (identity.item.method && identity.item.method.length) {
       item.method = identity.item.method.slice();
     }
@@ -810,7 +812,6 @@ function openDishDialog(identity, defaultCategory) {
   const nameInput = document.createElement("input");
   nameInput.type = "text";
   nameInput.className = "form-input";
-  nameInput.placeholder = "如：香煎鸡胸肉";
   nameInput.maxLength = 60;
   if (isEdit) nameInput.value = identity.item.name;
 
@@ -834,15 +835,6 @@ function openDishDialog(identity, defaultCategory) {
   }
   if (isEdit) typeSelect.value = identity.item.type || "meal";
 
-  const ingredientsInput = document.createElement("textarea");
-  ingredientsInput.className = "form-input form-textarea";
-  ingredientsInput.rows = 4;
-  ingredientsInput.placeholder =
-    "每行一种食材，如：\n鸡胸肉 1块(约200g)\n青椒 1个\n生抽 1勺";
-  if (isEdit) {
-    ingredientsInput.value = (identity.item.ingredients || []).join("\n");
-  }
-
   const errorBox = document.createElement("div");
   errorBox.className = "form-error";
   errorBox.hidden = true;
@@ -851,7 +843,6 @@ function openDishDialog(identity, defaultCategory) {
   content.appendChild(buildFormRow("菜品名称", nameInput));
   content.appendChild(buildFormRow("餐次", categorySelect));
   content.appendChild(buildFormRow("类型", typeSelect));
-  content.appendChild(buildFormRow("食材", ingredientsInput));
   content.appendChild(errorBox);
 
   const footer = document.createElement("div");
@@ -888,17 +879,9 @@ function openDishDialog(identity, defaultCategory) {
   saveBtn.addEventListener("click", () => {
     const name = nameInput.value.trim();
     const category = categorySelect.value;
-    const ingredients = ingredientsInput.value
-      .split("\n")
-      .map((s) => s.trim())
-      .filter(Boolean);
 
     if (!name) {
       showFormError(errorBox, "请输入菜品名称");
-      return;
-    }
-    if (!ingredients.length) {
-      showFormError(errorBox, "请至少填写一种食材");
       return;
     }
     // 同餐次内重名校验（排除自身）
@@ -917,7 +900,6 @@ function openDishDialog(identity, defaultCategory) {
       name,
       category,
       type: typeSelect.value,
-      ingredients,
     });
     closeDialog();
   });
